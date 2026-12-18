@@ -3,9 +3,8 @@ type: service
 from: php-nginx
 guidance: GUIDANCE.md
 fromVersionConstraint: "^2.0.0"
-# The drupal12 preset is in wodby/nginx images released after Drupal 12, so
-# fromVersion must name a php-nginx release that uses one of them.
-fromVersion: "2.2.12"
+# php-nginx 2.2.13 is the first release whose nginx image has the drupal12 preset.
+fromVersion: "2.2.13"
 fromOptionVersionConstraint: ">=1.27"
 title: Nginx (Drupal 12)
 
