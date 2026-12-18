@@ -1,0 +1,51 @@
+name: drupal12-nginx
+type: service
+from: php-nginx
+guidance: GUIDANCE.md
+fromVersionConstraint: "^2.0.0"
+# php-nginx 2.2.13 is the first release whose nginx image has the drupal12 preset.
+fromVersion: "2.2.13"
+fromOptionVersionConstraint: ">=1.27"
+title: Nginx (Drupal 12)
+
+labels:
+- drupal
+- drupal12
+
+build:
+  link: backend
+  # Only the docroot belongs in the web server image; the rest of the
+  # repository stays with the linked PHP service. The same subdirectory is used
+  # on both sides so both images resolve the docroot to the same absolute path.
+  copySubdir: "{{settings.docroot}}"
+
+volumes:
+- name: files
+  title: Files
+  from: backend
+  path: /mnt/files
+  readOnly: true
+
+settings:
+- name: docroot
+  title: Nginx docroot
+  from: backend
+  var: DOCROOT_SUBDIR
+- name: sitedir
+  title: Drupal site dir
+  from: backend
+  var: DRUPAL_SITE
+
+configs:
+- name: drupal12
+  title: Drupal 12 preset
+  filepath: /etc/gotpl/presets/drupal12.conf.tmpl
+  default:
+    source: image
+    filepath: /etc/gotpl/presets/drupal12.conf.tmpl
+
+env:
+- name: NGINX_VHOST_PRESET
+  value: drupal12
+- name: WODBY2_SERVICE_INIT_ACTION
+  value: init
